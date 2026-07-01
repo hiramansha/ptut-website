@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PTUT — Punjab Tianjin University of Technology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#10151c;
+    --paper:#f1ede3;
+    --paper-raised:#ffffff;
+    --blue-deep:#0b2545;
+    --blue-steel:#3d7ea6;
+    --amber:#e8a33d;
+    --teal:#134e4a;
+    --rust:#b5502f;
+    --line:rgba(11,37,69,0.18);
+    --grid:rgba(11,37,69,0.07);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .display{font-family:'Space Grotesk',sans-serif;}
+  a{color:inherit;}
+  img{max-width:100%; display:block;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 28px;}
+
+  /* Coordinate strip */
+  .coordbar{
+    background:var(--blue-deep); color:var(--paper);
+    font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.06em;
+    padding:7px 0; overflow:hidden;
+  }
+  .coordbar .wrap{display:flex; justify-content:space-between; opacity:0.85; white-space:nowrap;}
+
+  /* Nav */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(241,237,227,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1.5px solid var(--line);
+  }
+  nav .wrap{display:flex; align-items:center; justify-content:space-between; height:64px;}
+  .brand{display:flex; align-items:center; gap:10px; font-family:'Space Grotesk',sans-serif; font-weight:700; font-size:17px; color:var(--blue-deep); text-decoration:none;}
+  .brand .mark{width:10px; height:10px; background:var(--amber); display:inline-block;}
+  .navlinks{display:flex; gap:30px; font-family:'JetBrains Mono',monospace; font-size:12.5px; letter-spacing:0.04em;}
+  .navlinks a{text-decoration:none; color:var(--ink); opacity:0.75; transition:opacity .15s ease;}
+  .navlinks a:hover{opacity:1; color:var(--blue-steel);}
+  .nav-cta{
+    font-family:'JetBrains Mono',monospace; font-size:12px;
+    padding:9px 16px; border:1.5px solid var(--blue-deep); text-decoration:none; color:var(--blue-deep);
+  }
+  .nav-cta:hover{background:var(--blue-deep); color:var(--paper);}
+  @media(max-width:760px){ .navlinks{display:none;} }
+
+  /* Header / hero */
+  header{padding:64px 0 48px; border-bottom:1.5px solid var(--line); position:relative;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace; font-size:12px; letter-spacing:0.14em; text-transform:uppercase;
+    color:var(--blue-steel); display:flex; align-items:center; gap:10px; margin-bottom:18px;
+  }
+  .eyebrow::before{content:''; width:26px; height:1px; background:var(--blue-steel);}
+  h1.display{font-size:clamp(38px,6vw,72px); font-weight:700; line-height:1.02; letter-spacing:-0.01em; color:var(--blue-deep); max-width:14ch;}
+  h1.display .accent{color:var(--amber); font-style:normal;}
+  .subhead{margin-top:20px; max-width:56ch; font-size:17px; color:#333;}
+  .header-meta{margin-top:32px; display:flex; flex-wrap:wrap; gap:28px;}
+  .meta-item{font-family:'JetBrains Mono',monospace; font-size:13px;}
+  .meta-item .k{color:var(--blue-steel); display:block; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;}
+  .rating-badge{display:inline-flex; align-items:center; gap:8px; font-family:'JetBrains Mono',monospace; font-size:13px;}
+  .rating-badge .num{font-size:20px; font-weight:600; color:var(--blue-deep);}
+  .hero-ctas{margin-top:34px; display:flex; gap:14px; flex-wrap:wrap;}
+
+  /* Section shell */
+  section{padding:68px 0; border-bottom:1.5px solid var(--line);}
+  .sec-head{display:flex; align-items:baseline; gap:14px; margin-bottom:36px;}
+  .sec-num{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--amber);}
+  .sec-title{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:26px; color:var(--blue-deep);}
+  .sec-title .accent{color:var(--amber);}
+  .sec-intro{max-width:60ch; color:#333; margin-bottom:36px; margin-top:-18px; font-size:15.5px;}
+
+  /* About split */
+  .about-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px; align-items:start;}
+  .about-grid p{margin-bottom:14px; font-size:15.5px; color:#2a2a2a;}
+  .pillar-list{display:flex; flex-direction:column; gap:16px;}
+  .pillar{border-left:2px solid var(--blue-steel); padding:4px 0 4px 18px;}
+  .pillar .p-title{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; color:var(--blue-deep); margin-bottom:3px;}
+  .pillar .p-body{font-size:13.5px; color:#444;}
+
+  /* Programs - spec sheet style */
+  .program-list{border-top:1.5px solid var(--line);}
+  .program-row{display:grid; grid-template-columns:90px 1.4fr 1fr auto; gap:20px; align-items:center; padding:20px 0; border-bottom:1px solid var(--line); transition:background .15s ease;}
+  .program-row:hover{background:rgba(61,126,166,0.06);}
+  .program-code{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--blue-steel);}
+  .program-name{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:16.5px; color:var(--ink);}
+  .program-desc{font-size:13px; color:#555;}
+  .program-tag{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; padding:5px 10px; border:1px solid var(--line); border-radius:2px; color:var(--teal); white-space:nowrap; justify-self:end;}
+  @media(max-width:760px){ .program-row{grid-template-columns:50px 1fr; row-gap:6px;} .program-desc,.program-tag{grid-column:1/-1; justify-self:start;} }
+
+  /* Stats strip */
+  .stats-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .stat-cell{background:var(--paper); padding:26px 18px;}
+  .stat-num{font-family:'Space Grotesk',sans-serif; font-size:34px; font-weight:700; color:var(--blue-deep);}
+  .stat-label{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--blue-steel); margin-top:6px;}
+
+  /* Admissions */
+  .admit-grid{display:grid; grid-template-columns:1fr 1fr; gap:36px;}
+  .step-list{counter-reset:step;}
+  .step{display:flex; gap:16px; padding:16px 0; border-bottom:1px solid var(--line);}
+  .step:last-child{border-bottom:none;}
+  .step-num{font-family:'JetBrains Mono',monospace; font-size:13px; color:var(--amber); flex:0 0 30px;}
+  .step-body .s-title{font-family:'Space Grotesk',sans-serif; font-weight:600; font-size:15px; color:var(--blue-deep);}
+  .step-body .s-desc{font-size:13.5px; color:#444; margin-top:3px;}
+  .req-card{border:1.5px solid var(--line); padding:24px;}
+  .req-card .k{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--blue-steel); margin-bottom:10px;}
+  .req-card ul{list-style:none; display:flex; flex-direction:column; gap:8px;}
+  .req-card li{font-size:14.5px; padding-left:16px; position:relative;}
+  .req-card li::before{content:'—'; position:absolute; left:0; color:var(--amber);}
+
+  /* Map + location */
+  .loc-grid{display:grid; grid-template-columns:1.1fr 0.9fr; gap:36px;}
+  @media(max-width:760px){ .loc-grid,.about-grid,.admit-grid{grid-template-columns:1fr;} }
+  .map-frame{border:1.5px solid var(--blue-deep); position:relative; aspect-ratio:4/3.4; overflow:hidden;}
+  .map-frame iframe{width:100%; height:100%; border:0; filter:grayscale(0.15) contrast(1.02);}
+  .map-frame::after{content:''; position:absolute; inset:0; border:1px solid rgba(255,255,255,0.4); margin:8px; pointer-events:none;}
+  .crosshair{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:26px; height:26px; pointer-events:none;}
+  .crosshair::before,.crosshair::after{content:''; position:absolute; background:var(--amber);}
+  .crosshair::before{width:100%; height:2px; top:50%; transform:translateY(-1px);}
+  .crosshair::after{height:100%; width:2px; left:50%; transform:translateX(-1px);}
+
+  .info-card{border:1.5px solid var(--line); padding:24px;}
+  .info-card + .info-card{margin-top:16px;}
+  .info-card .k{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--blue-steel); margin-bottom:8px;}
+  .info-card .v{font-size:15px;}
+  .hours-row{display:flex; justify-content:space-between; font-family:'JetBrains Mono',monospace; font-size:13px; padding:4px 0;}
+  .hours-row .closed{color:var(--rust);}
+  .cta-row{display:flex; gap:12px; margin-top:20px; flex-wrap:wrap;}
+  .btn{font-family:'JetBrains Mono',monospace; font-size:13px; padding:12px 20px; text-decoration:none; border:1.5px solid var(--blue-deep); display:inline-flex; align-items:center; gap:8px; transition:all .15s ease; cursor:pointer;}
+  .btn.primary{background:var(--blue-deep); color:var(--paper);}
+  .btn.primary:hover{background:var(--blue-steel); border-color:var(--blue-steel);}
+  .btn.ghost{color:var(--blue-deep); background:none;}
+  .btn.ghost:hover{background:var(--blue-deep); color:var(--paper);}
+
+  /* Reviews */
+  .review-grid{display:grid; grid-template-columns:1fr 1fr; gap:20px;}
+  @media(max-width:760px){ .review-grid{grid-template-columns:1fr;} }
+  .review-card{border-left:2px solid var(--amber); padding:16px 20px; background:rgba(232,163,61,0.06);}
+  .review-card p{font-size:14.5px; color:#2a2a2a;}
+  .review-stars{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--amber); margin-bottom:6px;}
+
+  /* Contact form */
+  .contact-grid{display:grid; grid-template-columns:1fr 1fr; gap:48px;}
+  @media(max-width:760px){ .contact-grid{grid-template-columns:1fr;} }
+  .field{margin-bottom:18px;}
+  .field label{display:block; font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:var(--blue-steel); margin-bottom:7px;}
+  .field input, .field textarea{
+    width:100%; border:1.5px solid var(--line); background:var(--paper-raised);
+    padding:12px 14px; font-family:'Inter',sans-serif; font-size:14.5px; color:var(--ink);
+  }
+  .field input:focus, .field textarea:focus{outline:2px solid var(--blue-steel); outline-offset:1px; border-color:var(--blue-steel);}
+  .field textarea{resize:vertical; min-height:100px;}
+  .form-note{font-size:12.5px; color:#666; margin-top:10px; font-family:'JetBrains Mono',monospace;}
+
+  footer{padding:44px 0 60px;}
+  .footer-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:24px; padding-bottom:24px; border-bottom:1px solid var(--line); margin-bottom:20px;}
+  .footer-cols{display:flex; gap:60px; flex-wrap:wrap;}
+  .footer-col .f-title{font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--blue-steel); margin-bottom:12px;}
+  .footer-col a{display:block; font-size:13.5px; color:var(--ink); text-decoration:none; opacity:0.8; margin-bottom:8px;}
+  .footer-col a:hover{opacity:1; color:var(--blue-steel);}
+  .footer-bottom{font-family:'JetBrains Mono',monospace; font-size:11.5px; color:var(--blue-steel); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;}
+</style>
+</head>
+<body>
+
+  <div class="coordbar">
+    <div class="wrap">
+      <span>31.4373° N, 74.2964° E</span>
+      <span>GREEN TOWN — LAHORE — PUNJAB, PK</span>
+    </div>
+  </div>
+
+  <nav>
+    <div class="wrap">
+      <a class="brand" href="#top"><span class="mark"></span>PTUT</a>
+      <div class="navlinks">
+        <a href="#about">About</a>
+        <a href="#programs">Programs</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#campus">Campus</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="nav-cta" href="#contact">Get in Touch</a>
+    </div>
+  </nav>
+
+  <header id="top">
+    <div class="wrap">
+      <div class="eyebrow">Institution Dossier / PK–CN Technical Cooperation</div>
+      <h1 class="display">Punjab Tianjin<br><em class="accent">University</em> of Technology</h1>
+      <p class="subhead">A government-affiliated technical university in Lahore, built on Pakistan–China cooperation, training engineers across mechanical, electrical, garments, IT and computer science technologies.</p>
+      <div class="header-meta">
+        <div class="meta-item"><span class="k">Status</span>HEC · PEC · Govt of Punjab affiliated</div>
+        <div class="meta-item"><span class="k">Phone</span>+92 42 99330080</div>
+        <div class="meta-item rating-badge"><span class="num">4.4</span>/5 — 168 Google reviews</div>
+      </div>
+      <div class="hero-ctas">
+        <a class="btn primary" href="#admissions">Start Admissions →</a>
+        <a class="btn ghost" href="#campus">View Campus</a>
+      </div>
+    </div>
+  </header>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num mono">01</span><span class="sec-title">About <span class="accent">PTUT</span></span></div>
+      <div class="about-grid">
+        <div>
+          <p>Punjab Tianjin University of Technology sits in Green Town, Lahore, offering technology-focused degree programs modeled on partnership with Chinese technical institutions. It's affiliated with the Government of Punjab, HEC, and PEC — placing it among a small group of technology universities in the province.</p>
+          <p>The current campus is compact by design, keeping departments close together and class sizes small. A larger campus is under development on Raiwind Road, positioning PTUT as Lahore's second major technology-focused university after UET.</p>
+        </div>
+        <div class="pillar-list">
+          <div class="pillar">
+            <div class="p-title">Applied Technology Focus</div>
+            <div class="p-body">Programs built around hands-on engineering technology rather than pure theory — mechanical, electrical, and textile disciplines alongside computing.</div>
+          </div>
+          <div class="pillar">
+            <div class="p-title">Government & International Backing</div>
+            <div class="p-body">Recognized by HEC and PEC, with academic ties to Chinese technical universities shaping curriculum and exchange.</div>
+          </div>
+          <div class="pillar">
+            <div class="p-title">Small Cohorts</div>
+            <div class="p-body">Limited seats per department keep student-faculty interaction closer than at larger public universities.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="programs">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num mono">02</span><span class="sec-title">Technology <span class="accent">Programs</span></span></div>
+      <p class="sec-intro">Five technology-track programs, each combining classroom theory with lab and workshop practice.</p>
+      <div class="program-list">
+        <div class="program-row">
+          <span class="program-code">MET</span>
+          <span class="program-name">Mechanical Engineering Technology</span>
+          <span class="program-desc">Manufacturing, machine design, and industrial systems.</span>
+          <span class="program-tag">Engineering</span>
+        </div>
+        <div class="program-row">
+          <span class="program-code">EET</span>
+          <span class="program-name">Electrical Engineering Technology</span>
+          <span class="program-desc">Power systems, circuits, and electrical installation practice.</span>
+          <span class="program-tag">Engineering</span>
+        </div>
+        <div class="program-row">
+          <span class="program-code">GET</span>
+          <span class="program-name">Garments Engineering Technology</span>
+          <span class="program-desc">Apparel manufacturing and textile production technology.</span>
+          <span class="program-tag">Textile</span>
+        </div>
+        <div class="program-row">
+          <span class="program-code">IT</span>
+          <span class="program-name">Information Technology</span>
+          <span class="program-desc">Networks, systems administration, and applied computing.</span>
+          <span class="program-tag">Computing</span>
+        </div>
+        <div class="program-row">
+          <span class="program-code">CS</span>
+          <span class="program-name">Computer Science</span>
+          <span class="program-desc">Software development, algorithms, and core CS fundamentals.</span>
+          <span class="program-tag">Computing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num mono">03</span><span class="sec-title">By the <span class="accent">Numbers</span></span></div>
+      <div class="stats-grid">
+        <div class="stat-cell"><div class="stat-num">4.4</div><div class="stat-label">Google rating</div></div>
+        <div class="stat-cell"><div class="stat-num">168</div><div class="stat-label">Reviews</div></div>
+        <div class="stat-cell"><div class="stat-num">5</div><div class="stat-label">Technology programs</div></div>
+        <div class="stat-cell"><div class="stat-num">5d</div><div class="stat-label">Open Mon–Fri</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="admissions">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num mono">04</span><span class="sec-title">How <span class="accent">Admissions</span> Work</span></div>
+      <p class="sec-intro">A general outline of the process — confirm exact dates and documents with the admissions office directly.</p>
+      <div class="admit-grid">
+        <div class="step-list">
+          <div class="step">
+            <span class="step-num">01</span>
+            <div class="step-body"><div class="s-title">Choose a program</div><div class="s-desc">Review the five technology tracks and pick one matching your interest and prior coursework.</div></div>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <div class="step-body"><div class="s-title">Visit the admissions office</div><div class="s-desc">Bring academic documents to the campus office in Green Town for eligibility review.</div></div>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <div class="step-body"><div class="s-title">Submit your application</div><div class="s-desc">Complete the application form along with required certificates and photographs.</div></div>
+          </div>
+          <div class="step">
+            <span class="step-num">04</span>
+            <div class="step-body"><div class="s-title">Confirm your seat</div><div class="s-desc">Pay admission dues once selected to lock in your seat for the intake.</div></div>
+          </div>
+        </div>
+        <div class="req-card">
+          <div class="k">Typically required</div>
+          <ul>
+            <li>Matric / Intermediate (or equivalent) certificates</li>
+            <li>CNIC / B-Form copies</li>
+            <li>Recent passport-size photographs</li>
+            <li>Domicile certificate (if applicable)</li>
+            <li>Migration certificate, for transfer students</li>
+          </ul>
+          <div class="cta-row"><a class="btn ghost" href="tel:+924299330080">Call admissions office</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="campus">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num mono">05</span><span class="sec-title">Find the <span class="accent">Campus</span></span></div>
+      <div class="loc-grid">
+        <div class="map-frame">
+          <iframe src="https://www.google.com/maps?q=31.4373009,74.2964393&output=embed" loading="lazy" allowfullscreen></iframe>
+          <div class="crosshair"></div>
+        </div>
+        <div>
+          <div class="info-card">
+            <div class="k">Address</div>
+            <div class="v">Sector C2 Block 1, Twp Sector C2, Green Town, Lahore, 53720, Pakistan</div>
+          </div>
+          <div class="info-card">
+            <div class="k">Hours</div>
+            <div class="hours-row"><span>Mon – Fri</span><span>8:00 AM – 4:00 PM</span></div>
+            <div class="hours-row"><span>Saturday</span><span class="closed">Closed</span></div>
+            <div class="hours-row"><span>Sunday</span><span class="closed">Closed</span></div>
+          </div>
+          <div class="cta-row">
+            <a class="btn primary" href="https://maps.app.goo.gl/8bA7CqzT61nPCAWe6" target="_blank">Open in Google Maps →</a>
+            <a class="btn ghost" href="tel:+924299330080">Call campus</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="reviews">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num mono">06</span><span class="sec-title">What <span class="accent">Students</span> Say</span></div>
+      <div class="review-grid">
+        <div class="review-card">
+          <div class="review-stars">★★★★★</div>
+          <p>Offers technology courses like mechanical, electrical and garments engineering technology, plus IT and CS. Small campus for now, but a much larger one is coming up on Raiwind Road — comparable to UET in scale.</p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★☆☆</div>
+          <p>Departments sit close together, keeping a natural sense of discipline and integration. Limited seats per department mean students and teachers stay closely connected.</p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★☆☆☆</div>
+          <p>Some visitors have found the admissions office slow to respond during busy periods — worth calling ahead before visiting in person.</p>
+        </div>
+        <div class="review-card">
+          <div class="review-stars">★★★★☆</div>
+          <p>One of the few HEC and PEC-affiliated universities in Punjab offering dedicated technology degree tracks outside of UET.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" style="border-bottom:none;">
+    <div class="wrap">
+      <div class="sec-head"><span class="sec-num mono">07</span><span class="sec-title">Get in <span class="accent">Touch</span></span></div>
+      <div class="contact-grid">
+        <div>
+          <div class="field"><label for="name">Full name</label><input id="name" type="text" placeholder="Your name"></div>
+          <div class="field"><label for="email">Email</label><input id="email" type="email" placeholder="you@example.com"></div>
+          <div class="field"><label for="program">Program of interest</label><input id="program" type="text" placeholder="e.g. Electrical Engineering Technology"></div>
+          <div class="field"><label for="msg">Message</label><textarea id="msg" placeholder="Your question about admissions, fees, or programs"></textarea></div>
+          <button class="btn primary" onclick="document.getElementById('form-status').textContent='This is a demo form — call +92 42 99330080 or visit the campus office to reach admissions directly.'">Send Message</button>
+          <div class="form-note" id="form-status"></div>
+        </div>
+        <div>
+          <div class="info-card">
+            <div class="k">Campus office</div>
+            <div class="v">Green Town, Lahore, Pakistan</div>
+          </div>
+          <div class="info-card">
+            <div class="k">Phone</div>
+            <div class="v">+92 42 99330080</div>
+          </div>
+          <div class="info-card">
+            <div class="k">Office hours</div>
+            <div class="v">Monday – Friday, 8:00 AM – 4:00 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <a class="brand" href="#top"><span class="mark"></span>PTUT</a>
+        <div class="footer-cols">
+          <div class="footer-col">
+            <div class="f-title">Site</div>
+            <a href="#about">About</a>
+            <a href="#programs">Programs</a>
+            <a href="#admissions">Admissions</a>
+          </div>
+          <div class="footer-col">
+            <div class="f-title">Visit</div>
+            <a href="#campus">Campus map</a>
+            <a href="tel:+924299330080">Call office</a>
+            <a href="https://maps.app.goo.gl/8bA7CqzT61nPCAWe6" target="_blank">Google Maps</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>PTUT — GREEN TOWN, LAHORE</span>
+        <span>COMPILED FROM PUBLIC LISTING DATA</span>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
